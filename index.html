@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四象限时间管理</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1 class="title">📊 四象限时间管理</h1>
+            <div class="stats-row">
+                <div class="stat">
+                    <span class="stat-label">今日任务</span>
+                    <span class="stat-value" id="todayCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">本周任务</span>
+                    <span class="stat-value" id="weekCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">待完成</span>
+                    <span class="stat-value" id="pendingCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">已完成</span>
+                    <span class="stat-value" id="completedCount">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 输入区域 -->
+        <div class="input-section">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    class="task-input" 
+                    placeholder="输入新任务..."
+                    autocomplete="off"
+                >
+                <input 
+                    type="date" 
+                    id="deadlineInput" 
+                    class="date-input"
+                >
+                <select id="importanceSelect" class="selector">
+                    <option value="high">🔴 高重要</option>
+                    <option value="low" selected>⚪ 低重要</option>
+                </select>
+                <select id="urgencySelect" class="selector">
+                    <option value="urgent">🔥 紧急</option>
+                    <option value="normal" selected>📅 不紧急</option>
+                </select>
+                <button id="addBtn" class="add-btn">+ 添加</button>
+            </div>
+        </div>
+
+        <!-- 四象限矩阵 -->
+        <div class="quadrant-matrix">
+            <!-- 第一象限：重要+紧急 -->
+            <div class="quadrant quadrant-1">
+                <div class="quadrant-header q1-header">
+                    <h2>🔴 第一象限</h2>
+                    <p>重要且紧急</p>
+                    <span class="count" id="q1Count">0</span>
+                </div>
+                <div class="task-container" id="quadrant1">
+                    <!-- 任务项将插入这里 -->
+                </div>
+            </div>
+
+            <!-- 第二象限：重要+不紧急 -->
+            <div class="quadrant quadrant-2">
+                <div class="quadrant-header q2-header">
+                    <h2>🟢 第二象限</h2>
+                    <p>重要但不紧急</p>
+                    <span class="count" id="q2Count">0</span>
+                </div>
+                <div class="task-container" id="quadrant2">
+                    <!-- 任务项将插入这里 -->
+                </div>
+            </div>
+
+            <!-- 第三象限：不重要+紧急 -->
+            <div class="quadrant quadrant-3">
+                <div class="quadrant-header q3-header">
+                    <h2>🟠 第三象限</h2>
+                    <p>紧急但不重要</p>
+                    <span class="count" id="q3Count">0</span>
+                </div>
+                <div class="task-container" id="quadrant3">
+                    <!-- 任务项将插入这里 -->
+                </div>
+            </div>
+
+            <!-- 第四象限：不重要+不紧急 -->
+            <div class="quadrant quadrant-4">
+                <div class="quadrant-header q4-header">
+                    <h2>⚪ 第四象限</h2>
+                    <p>既不紧急也不重要</p>
+                    <span class="count" id="q4Count">0</span>
+                </div>
+                <div class="task-container" id="quadrant4">
+                    <!-- 任务项将插入这里 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 空状态 -->
+        <div id="emptyState" class="empty-state">
+            <p>🎯 暂无任务，添加一个吧！</p>
+        </div>
+    </div>
+
+    <!-- 编辑模态框 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>编辑任务</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="editTaskInput">任务内容</label>
+                    <input 
+                        type="text" 
+                        id="editTaskInput" 
+                        class="form-input"
+                        placeholder="输入任务内容..."
+                    >
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editDeadlineInput">截止日期</label>
+                        <input 
+                            type="date" 
+                            id="editDeadlineInput" 
+                            class="form-input"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="editImportanceSelect">重要性</label>
+                        <select id="editImportanceSelect" class="form-select">
+                            <option value="high">🔴 高重要</option>
+                            <option value="low">⚪ 低重要</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editUrgencySelect">紧急度</label>
+                    <select id="editUrgencySelect" class="form-select">
+                        <option value="urgent">🔥 紧急</option>
+                        <option value="normal">📅 不紧急</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="cancelBtn">取消</button>
+                <button class="btn-save" id="saveBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
